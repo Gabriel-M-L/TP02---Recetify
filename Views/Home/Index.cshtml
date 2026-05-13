@@ -3,6 +3,14 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <form action='@Url.Action("GenerarSugerencia", "Home")' method="get">
+        Nombre: <input type="text" name="nombre"> <br>
+        Fecha de nacimiento: <input type="date" name="fechaNacimiento"> <br>
+        Tipo Comida: <br>
+        Caliente <input type="radio" name="tipoComida" value="caliente"> <br>
+        Frio <input type="radio" name="tipoComida" value="frio"> <br>
+        Presupuesto: <input type="number" name="presupuesto" min="1"> <br>
+        Cantidad de comensales : <input type="number" name="cantPersonas" min="1" max="20"> <br>
+        <input type="submit" value="Enviar"> <input type="reset" value="Borrar">
+    </form>
 </div>

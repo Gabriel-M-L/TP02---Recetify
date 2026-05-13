@@ -17,6 +17,18 @@ public class HomeController : Controller
     {
         return View();
     }
+    [HttpGet]
+    public IActionResult GenerarSugerencia(SugeridorReceta datos)
+    {
+        ViewBag.tiempo = datos.determinarTiempo();
+        ViewBag.dificultad = datos.determinarDificultad();
+        ViewBag.plato = datos.determinarPlato();
+        ViewBag.nombre = datos.nombre;
+        ViewBag.edad = datos.calcularEdad();
+        ViewBag.cantPersonas = datos.cantPersonas;
+        ViewBag.mensaje = datos.generarTip();
+        return View("Resultado");
+    }
 
     public IActionResult Privacy()
     {
